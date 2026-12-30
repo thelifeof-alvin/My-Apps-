@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My 2027</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My 2027">
+<meta name="claude:search" content="A 2027 bucket list checklist with 23 tappable goals in five sections, a progress bar, year-end reflection prompts and a light and dark mode. Rainy-blue look; a goal tracker for the new year.">
+<style>
+:root{color-scheme:light;--page:#e9edf4;--card:#f4f5f9;--ink:#1c2230;--mute:#5d6778;--blue:#5b86ae;--head:#356592;--line:#d3d8e2;--bar:#c2c8d3;--chip:#cfe0f3;--red:#c5322b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--page:#141b27;--card:#1d2636;--ink:#e8edf6;--mute:#9aa6ba;--blue:#86afd6;--head:#8fbbe4;--line:#303b50;--bar:#364258;--chip:#27405e;--red:#ff7b72}}
+:root[data-theme=dark]{color-scheme:dark;--page:#141b27;--card:#1d2636;--ink:#e8edf6;--mute:#9aa6ba;--blue:#86afd6;--head:#8fbbe4;--line:#303b50;--bar:#364258;--chip:#27405e;--red:#ff7b72}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:560px;margin:auto;padding:18px 14px 28px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.chip{background:var(--chip);color:var(--head);font-weight:800;font-size:13px;letter-spacing:.04em;padding:5px 9px;border-radius:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+#moon{width:40px;height:40px;border-radius:50%;border:0;background:var(--line)}
+h1{font-size:32px;margin:22px 0 4px}
+.sub{color:var(--blue);font-weight:800;font-size:23px;margin:0 0 8px}
+p{color:var(--mute);margin:0 0 16px}
+.box{background:var(--card);border-radius:14px;padding:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#pct{font-size:30px;font-weight:800;color:var(--blue)}
+.track{height:11px;background:var(--bar);border-radius:9px;overflow:hidden;margin:6px 0 10px}
+#fill{height:100%;width:0;background:var(--blue);transition:width .3s}
+.row small{font-size:15px;color:var(--mute)}
+h2{font-size:21px;color:var(--head);margin:0}
+section .row{margin:24px 2px 10px}
+label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:13px;padding:14px;margin-bottom:6px;cursor:pointer}
+input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:2px solid var(--bar);border-radius:50%;display:grid;place-content:center}
+input:checked{background:var(--blue);border-color:var(--blue)}
+input:checked::after{content:"✓";color:#fff;font-size:14px;font-weight:800}
+input:checked+span{text-decoration:line-through;color:var(--mute)}
+.hide label:has(:checked){display:none}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+h3{font-size:18px;margin:0 0 8px}
+ul{padding-left:22px;margin:0 0 18px}
+li span{display:inline-block;width:100px;border-bottom:1.5px solid currentColor}
+.kaizen{font-size:20px;font-weight:800;color:var(--head)}
+em{display:block;font-weight:600;margin:8px 0 14px}
+.btn{width:100%;padding:11px;border-radius:30px;border:1.5px solid var(--line);background:none;font-weight:700;font-size:15px;margin-bottom:8px;color:var(--mute)}
+#reset{border-color:var(--red);color:var(--red)}
+#note{font-size:13px;margin:0}
+</style></head><body><main>
+<div class="top"><span class="chip">2027 EDITION</span><button id="moon" aria-label="Switch light or dark mode">☾</button></div>
+<h1>My 2027.</h1><div class="sub">A year of becoming.</div>
+<p>Build quietly. Learn constantly. Make it count.</p>
+<div class="box"><div class="row"><b>YOUR PROGRESS</b><span id="pct"></span></div><div class="track"><div id="fill"></div></div><div class="row"><small id="done"></small><small id="left"></small></div></div>
+<div id="list"></div>
+<hr>
+<h3>YEAR-END REFLECTION</h3>
+<p>Come back at the end of 2027 and reflect on your journey.</p>
+<ul><li>Biggest achievement: <span></span></li><li>Biggest financial milestone: <span></span></li><li>Biggest lesson: <span></span></li><li>Best decision: <span></span></li><li>What I want for 2028: <span></span></li></ul>
+<div class="box"><div class="kaizen">持续改善 ∞🥷</div><em>Continuous improvement. No unnecessary competition. Just progress.</em>
+<button class="btn" id="hide">Keep completed goals visible</button>
+<button class="btn" id="reset">Reset all checkboxes</button>
+<p id="note">Your progress saves in this browser on this device.</p></div>
+</main><script>
+const data=[["🧠 Personal growth",["Read at least 2 or 3 books","Learn a valuable skill","Perfect a hobby","Focus on one thing for a whole month"]],
+["🌿 Health",["Sleep at least 7 hours every day","Phone off and asleep by 2:30am at the latest","No phone for the first 30 minutes after waking","Work out 2 to 3 times a week","Walk outside for 20 minutes a few times a week","Drink more water","Eat at least 2 proper meals a day","Eat fruit or vegetables most days"]],
+["💰 Financial growth",["Take at least 3 prop firm accounts","Save at least GHS 25 every week (GHS 1,300)","Build emergency money I won’t trade with","Backtest and journal 100 trades","Never borrow money to trade or buy accounts","Step away from the chart after a loss"]],
+["🏆 Achievements",["Pass at least 2 prop firm accounts","Get at least 2 payouts"]],
+["🥷 Personal things",["Buy something for myself with my own money","Go on a solo date","Watch at least 12 classic movies or series"]]];
+const $=id=>document.getElementById(id);
+let state={done:{},hide:false,theme:""};
+try{Object.assign(state,JSON.parse(localStorage.getItem("my2027"))||{})}catch(e){}
+function save(){try{localStorage.setItem("my2027",JSON.stringify(state))}catch(e){$("note").textContent="This browser can’t save your progress."}}
+data.forEach(([name,items])=>{const s=document.createElement("section");s.innerHTML=`<div class="row"><h2>${name}</h2><small></small></div>`+items.map(t=>`<label><input type="checkbox" data-k="${t}"><span>${t}</span></label>`).join("");$("list").append(s)});
+const boxes=[...document.querySelectorAll("input")];
+function draw(){boxes.forEach(b=>b.checked=!!state.done[b.dataset.k]);const n=boxes.filter(b=>b.checked).length,p=Math.round(n/boxes.length*100);
+$("pct").textContent=p+"%";$("fill").style.width=p+"%";$("done").textContent=`${n} of ${boxes.length} completed`;$("left").textContent=`${boxes.length-n} remaining`;
+document.querySelectorAll("section").forEach(s=>{const i=[...s.querySelectorAll("input")];s.querySelector("small").textContent=i.filter(b=>b.checked).length+"/"+i.length});
+$("list").className=state.hide?"hide":"";$("hide").textContent=state.hide?"Show completed goals":"Keep completed goals visible";
+if(state.theme)document.documentElement.dataset.theme=state.theme}
+boxes.forEach(b=>b.onchange=()=>{state.done[b.dataset.k]=b.checked;save();draw()});
+$("hide").onclick=()=>{state.hide=!state.hide;save();draw()};
+$("moon").onclick=()=>{const d=state.theme?state.theme==="dark":(document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches);state.theme=d?"light":"dark";save();draw()};
+let armed;
+$("reset").onclick=e=>{if(!armed){e.target.textContent="Tap again to reset";armed=setTimeout(()=>{armed=0;e.target.textContent="Reset all checkboxes"},3000);return}clearTimeout(armed);armed=0;e.target.textContent="Reset all checkboxes";state.done={};save();draw()};
+draw();
+</script></body></html>
